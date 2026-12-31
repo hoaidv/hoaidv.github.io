@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>fluxus — one notebook for the SQL, HTTP and scripts of a task</title>
+  <title>fluxus — clear the desk: one notebook for the SQL, HTTP and scripts of a task</title>
   <meta name="description" content="A notebook for engineering work: PostgreSQL, HTTP, Redis, Bash and Python cells that pass values to each other, saved as a Markdown file. It asks before anything changes data, and your coding agent can work in it while you approve.">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="img/icon.svg">
   <link rel="stylesheet" href="intro.css">
   <meta property="og:title" content="fluxus">
-  <meta property="og:description" content="One notebook for the SQL, HTTP and scripts of a task. Values flow between cells; every write asks first.">
+  <meta property="og:description" content="One stuck order, eleven windows. fluxus puts the SQL, HTTP, Redis and scripts of a task in one notebook: values flow between cells, secrets stay in your keychain, every write asks first.">
   <meta property="og:image" content="https://hoaidv.github.io/fluxus/img/notebook.jpg">
 </head>
 <body>
@@ -28,46 +28,92 @@
 
 <main>
 
-<!-- 0. Four tools fold into one notebook -->
+<!-- 0. The messy desk, cleared into one notebook -->
 <section class="pin" id="s-hero" data-scene="hero">
-  <div class="stage">
+  <div class="stage desk">
+    <div class="menubar" aria-hidden="true"><b></b><span>Finder</span><span>File</span><span>Edit</span><span>View</span><span>Window</span><em>Tue 10:14</em></div>
+
     <div class="hero-copy">
-      <h1 id="hero-title">Every task crosses <span class="grad">four tools.</span></h1>
-      <p id="hero-sub">Make it one flow.</p>
+      <h1 data-copy="h1">One stuck order.<br><span class="grad">Eleven windows.</span></h1>
+      <p data-copy="sub">fluxus clears the desk.</p>
     </div>
 
-    <div class="cards" aria-hidden="true">
-      <!-- Each card is a tool first, then a cell of one notebook. -->
-      <div class="card" data-i="0">
-        <div class="tool win note"><div class="bar"><b></b><b></b><b></b><span>notes.txt</span></div><pre>A-1001 → 7281934650127384577
-token: eyJhbGciOiJIUzI1… <span class="dim">(copied)</span>
-TODO: ask shipping to recheck?</pre></div>
-        <div class="cellv text"><pre><b>Why is this order stuck?</b>Follows one order from the database to the shipping service.</pre></div>
+    <div class="wins" aria-hidden="true">
+      <div class="spot" id="spot"></div>
+      <div class="w" data-k="slack">
+        <div class="tool win light slack"><div class="bar"><b></b><b></b><b></b><span>#support</span></div><div class="body"><p><i class="av">M</i><b>Mai</b> <span class="dim">support · 10:12</span></p><p>Linh Tran says order <span class="hl">A-1001</span> still hasn't shipped. Three days now. Can someone look? 🙏</p></div></div>
+        <div class="cellv text"><pre><b>Why is order A-1001 stuck?</b>Support asked at 10:12. Each step below answers part of it.</pre></div>
       </div>
-      <div class="card" data-i="1">
-        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>psql — shop</span></div><pre>shop=&gt; SELECT id FROM orders
-shop-&gt;   WHERE order_no = 'A-1001';
-         id
- <span class="hl">7281934650127384577</span></pre></div>
-        <div class="cellv"><div class="h"><b>order</b><span>SQL on orders-db</span><em>Up to date</em></div><pre><span class="kw">SELECT</span> id, status <span class="kw">FROM</span> orders
+      <div class="w" data-k="finder">
+        <div class="tool win light finder"><div class="bar"><b></b><b></b><b></b><span>queries</span></div><div class="body"><p>📄 order_check.sql</p><p>📄 order_check_v2.sql</p><p>📄 order_check_FINAL.sql</p><p>📄 order_check_FINAL_real.sql</p></div></div>
+      </div>
+      <div class="w" data-k="logs">
+        <div class="tool win logs"><div class="bar"><b></b><b></b><b></b><span>shipping-svc · logs</span></div><pre><span class="dim">10:09:41</span> INFO  GET /orders/<span class="hl">7281934650127384577</span>
+<span class="dim">10:09:41</span> <span class="warn">WARN</span>  waiting_for=stock_update
+<span class="dim">10:11:02</span> INFO  GET /health 200</pre></div>
+      </div>
+      <div class="w" data-k="notes">
+        <div class="tool win note"><div class="bar"><b></b><b></b><b></b><span>notes.txt</span></div><pre>A-1001 = <span class="hl">7281934650127384577</span>
+1. find order
+2. tracking?
+3. recheck?? (how did we fix
+   this in November?)</pre></div>
+      </div>
+      <div class="w" data-k="psql">
+        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>psql — admin@prod-db</span></div><pre>shop=# SELECT id, status FROM orders
+shop-#   WHERE order_no = 'A-1001';
+         id          | status
+<span class="hl">7281934650127384577</span> | PENDING</pre><i class="flag">Can write to prod. Nothing asks first.</i></div>
+        <div class="cellv"><div class="h"><b>order</b><span>SQL on orders-db · read-only</span><em>Up to date</em></div><pre><span class="kw">SELECT</span> id, status <span class="kw">FROM</span> orders
 <span class="kw">WHERE</span> order_no = <span class="tok">order_no A-1001</span></pre></div>
       </div>
-      <div class="card" data-i="2">
-        <div class="tool win post"><div class="bar"><b></b><b></b><b></b><span>Postman — tracking</span></div><pre>GET  https://shipping.internal/orders/
-     <span class="hl">7281934650127384577</span>/tracking
-<span class="dim">pasted by hand · 200 OK</span></pre></div>
+      <div class="w" data-k="api">
+        <div class="tool win light api"><div class="bar"><b></b><b></b><b></b><span>API client — tracking</span><span class="sync">☁ Syncing workspace…</span></div><pre><b class="get">GET</b> https://shipping.internal/orders/
+    <span class="hl">7281934650127384577</span>/tracking
+<span class="ok">200 OK</span>  { "waiting_for": "stock update" }</pre></div>
         <div class="cellv"><div class="h"><b>tracking</b><span>HTTP</span><em>Up to date</em></div><pre>GET <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id 7281934650127384577</span>/tracking</pre></div>
       </div>
-      <div class="card" data-i="3">
-        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>zsh</span></div><pre>$ curl -X POST https://shipping.internal/\
-  orders/7281934650127384577/recheck \
-  -H 'Authorization: Bearer eyJhbGciOi…'</pre></div>
+      <div class="w" data-k="redis">
+        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>redis-cli</span></div><pre>127.0.0.1:6379&gt; HGET order:<span class="hl">7281934650127384577</span> status
+"PENDING"</pre></div>
+        <div class="cellv"><div class="h"><b>cached</b><span>Redis on cache</span><em>Up to date</em></div><pre>HGET order:<span class="tok">order_id</span> status
+<span class="dim">"PENDING"</span></pre></div>
+      </div>
+      <div class="w" data-k="admin">
+        <div class="tool win light admin"><div class="bar"><b></b><b></b><b></b><span>admin.shop.internal/orders</span></div><div class="body"><div class="row h"><span>Order</span><span>Status</span><span>Customer</span></div><div class="row"><span>A-1001</span><span class="pend">Pending</span><span>Linh Tran</span></div><div class="row"><span>A-1002</span><span>Shipped</span><span>Marta Silva</span></div></div></div>
+      </div>
+      <div class="w" data-k="sheet">
+        <div class="tool win light sheet"><div class="bar"><b></b><b></b><b></b><span>stuck-orders.xlsx</span></div><div class="body grid"><span></span><span>A</span><span>B</span><span>1</span><span>A-0977</span><span>fixed?</span><span>2</span><span>A-1001</span><span>???</span></div></div>
+      </div>
+      <div class="w" data-k="zsh">
+        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>zsh — history</span></div><pre><span class="dim">1041</span>  curl -X POST https://shipping.internal/\
+        orders/<span class="hl">7281934650127384577</span>/recheck \
+        -H 'Authorization: Bearer eyJhbGciOiJIUzI1NiJ9…'</pre><i class="flag">A token, kept in your shell history.</i></div>
         <div class="cellv"><div class="h"><b>recheck</b><span>HTTP</span><em class="ask">Asks first</em></div><pre>POST <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id</span>/recheck
 Authorization: Bearer <span class="tok">SHIPPING_TOKEN ••••••</span></pre></div>
       </div>
+      <div class="w" data-k="sticky">
+        <div class="tool win sticky"><pre>PROD DB
+pw: Tulip-2026!
+
+shipping token:
+eyJhbGciOiJIUzI1…</pre><i class="flag">Passwords on a sticky note.</i></div>
+      </div>
     </div>
 
-    <p class="hero-end"><b>fluxus is one notebook for the whole task.</b><br>Values flow from cell to cell, and it asks before anything changes.</p>
+    <div class="keychip" id="keychip" aria-hidden="true"><span>🔑</span><b>SHIPPING_TOKEN</b> in your keychain</div>
+    <div class="hopchip" id="hopchip" aria-hidden="true">⌘V 7281934650127384577</div>
+    <div class="wincount" id="wincount" aria-hidden="true"><b>0</b> <span>windows open</span></div>
+    <div class="dock" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="fx"></i></div>
+
+    <div class="caps" aria-live="off">
+      <p data-beat="1" data-copy="c1"><b>10:14. Support asks why order A-1001 hasn't shipped.</b> To answer, you open the database, an API client, a terminal, the logs, the admin page, the cache and your notes.</p>
+      <p data-beat="2" data-copy="c2"><b>You become the clipboard.</b> The same 19-digit id, pasted by hand into six windows. One wrong digit and you're reading someone else's order.</p>
+      <p data-beat="3" data-copy="c3"><b>And the desk isn't safe.</b> A prod password on a sticky note. A token in your shell history. A psql session that can write to prod, and nothing asks first.</p>
+      <p data-beat="4" data-copy="c4"><b>fluxus keeps the work and drops the windows.</b> The question, the query, both requests and the cache lookup stay. The token moves to your keychain.</p>
+      <p data-beat="5" data-copy="c5"><b>One notebook for the whole task.</b> The id flows from cell to cell, the token is only a name, and the write waits for your yes.</p>
+      <p data-beat="6" data-copy="end"><b>Same task. One page.</b> And next time, it's already written.</p>
+    </div>
     <div class="hero-hint"><span>Scroll</span><i></i></div>
   </div>
 </section>
@@ -77,10 +123,11 @@ Authorization: Bearer <span class="tok">SHIPPING_TOKEN ••••••</span>
   <div class="stage">
     <div class="split">
       <div>
+        <p class="eyebrow" data-copy="flowEyebrow">No more copying</p>
         <div class="steps">
-          <div class="step" data-step="0"><h3>Click a value.</h3><p>Any value in a result can feed the next cell. No copying, no pasting, no scratch file.</p></div>
-          <div class="step" data-step="1"><h3>It flows.</h3><p>It goes in as a parameter, exactly as it was. All 19 digits of the id, never pasted into the text.</p></div>
-          <div class="step" data-step="2"><h3>Change the input.</h3><p>Every cell that depended on it is marked outdated, so you never act on a stale answer.</p></div>
+          <div class="step" data-step="0"><h3>Click the id once.</h3><p>Support gives you an order number. The database gives you its id. One click makes it a value that every next step can use: no ⌘C, no wrong digit.</p></div>
+          <div class="step" data-step="1"><h3>The courier gets it right.</h3><p>The request goes out with all 19 digits, exactly as the database has them. Long ids often get rounded on the way. Here they don't.</p></div>
+          <div class="step" data-step="2"><h3>The next ticket takes seconds.</h3><p>Type the next order number. Every answer that came from the old one is marked Outdated until it runs again, so you never reply with yesterday's answer.</p></div>
         </div>
         <div class="dots"><i></i><i></i><i></i></div>
       </div>
@@ -120,7 +167,7 @@ Authorization: Bearer <span class="tok">SHIPPING_TOKEN ••••••</span>
     <div class="live-head rv">
       <p class="eyebrow">Try it here</p>
       <h2>This is a real PostgreSQL.</h2>
-      <p class="lede">It runs inside this page, with a small sample shop. Change the query and run it.</p>
+      <p class="lede">With a small sample shop, running inside this page. Ask it what support, finance or you would ask.</p>
     </div>
     <div class="rv d1">
       <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="try-sql">
@@ -130,7 +177,7 @@ FROM orders
 ORDER BY order_no</textarea>
         <div class="out" aria-live="polite"></div>
       </div>
-      <div class="under"><span>Try: <button class="tip" data-fill="SELECT o.order_no, i.name, i.quantity, i.price&#10;FROM orders o JOIN order_items i ON i.order_id = o.id&#10;ORDER BY o.order_no">a join</button> · <button class="tip" data-fill="SELECT status, count(*) AS orders, sum(total) AS revenue&#10;FROM orders GROUP BY status">totals</button></span><span>Nothing leaves your browser.</span></div>
+      <div class="under"><span>Try: <button class="tip" data-fill="SELECT order_no, customer, date_trunc('hour', now() - updated_at) AS waiting&#10;FROM orders&#10;WHERE status = 'PENDING'&#10;ORDER BY waiting DESC">orders still waiting</button> · <button class="tip" data-fill="SELECT status, count(*) AS orders, sum(total) AS revenue&#10;FROM orders GROUP BY status">revenue by status</button> · <button class="tip" data-fill="SELECT o.order_no, i.name, i.quantity, i.price&#10;FROM orders o JOIN order_items i ON i.order_id = o.id&#10;WHERE o.order_no = 'A-1001'">what's in A-1001</button></span><span>Nothing leaves your browser.</span></div>
     </div>
   </div>
 </section>
@@ -228,12 +275,15 @@ WHERE order_no = 'A-1003'</textarea>
     <div class="live-head rv">
       <p class="eyebrow">Watch it work</p>
       <h2 style="font-size:clamp(30px,4.4vw,48px)">Give it a question.</h2>
+      <p class="lede">The same notebook serves support, backend, product, release and QA. Pick whose question.</p>
     </div>
     <div class="rv d1">
       <div class="prompts">
-        <button data-prompt="stuck">Why is order A-1001 still pending?</button>
-        <button data-prompt="best">Which products sell best?</button>
-        <button data-prompt="cache">Is the cache in sync with the database?</button>
+        <button data-prompt="stuck"><i>Support</i>Why is order A-1001 still pending?</button>
+        <button data-prompt="cache"><i>Backend</i>Is the cache in sync with the database?</button>
+        <button data-prompt="best"><i>Product</i>Which products sell best?</button>
+        <button data-prompt="rollout"><i>Release</i>Can checkout_v2 go to 50%?</button>
+        <button data-prompt="qa"><i>QA</i>Make me a test order with two mugs.</button>
       </div>
       <div class="replay" id="replay"><p class="empty">Pick a question. The agent writes cells, runs them, and asks you before anything changes.</p></div>
       <p class="note-small">A scripted agent, for this page. The cells it runs are real, against the sample shop. In the app, your own agent does this.</p>
@@ -247,7 +297,7 @@ WHERE order_no = 'A-1003'</textarea>
     <div class="rv" style="text-align:center">
       <p class="eyebrow">One notebook</p>
       <h2>SQL, HTTP, Redis,<br>Python and Bash.</h2>
-      <p class="lede" style="margin-left:auto;margin-right:auto">Each cell can use what the cells above it found. Pick one and run it.</p>
+      <p class="lede" style="margin-left:auto;margin-right:auto">Each tab is a question someone at the shop asks. Each cell can use what the cells above it found.</p>
     </div>
     <div class="tabs-wrap rv d1" style="text-align:center">
       <div class="seg" role="tablist" aria-label="Kind of cell" id="cell-tabs">
@@ -257,12 +307,13 @@ WHERE order_no = 'A-1003'</textarea>
         <button data-tab="python" role="tab">Python</button>
         <button data-tab="bash" role="tab">Bash</button>
       </div>
+      <p class="who-asks" data-cell-ask></p>
       <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="cells" id="cell-live">
         <div class="lc-h"><b data-name>totals</b><span class="t" data-what>SQL on orders-db</span><span class="go"><kbd>⌘↩</kbd><button class="btn" data-run>▶ Run</button></span></div>
         <textarea spellcheck="false" aria-label="Cell to run"></textarea>
         <div class="out" aria-live="polite"></div>
       </div>
-      <div class="under" style="justify-content:center"><span data-cell-tip></span></div>
+      <div class="under" style="justify-content:center;text-align:center"><span data-cell-tip></span></div>
     </div>
   </div>
 </section>
@@ -300,18 +351,37 @@ Authorization: Bearer <span class="v">{{ secret.SHIPPING_TOKEN }}</span>
   </div>
 </section>
 
-<!-- 6. Trust -->
+<!-- 6. Where the risky things on the desk went -->
 <section class="light" id="s-trust" data-scene="trust">
   <div class="wrap">
     <div class="rv">
-      <p class="eyebrow">Stays on your Mac</p>
-      <h2>Your data goes where<br>your cells send it.</h2>
+      <p class="eyebrow">Security, built in</p>
+      <h2 data-copy="trustH">A clean desk<br>is a safer desk.</h2>
+      <p class="lede">Remember the desk? Here is where each risky thing went.</p>
     </div>
-    <div class="trust">
-      <div class="rv"><b>No account.<br>No telemetry.</b><span>The app talks only to the databases and services your cells name.</span></div>
-      <div class="rv d1"><b>127.0.0.1 only.</b><span>The app listens on nothing outside your computer. Agents connect through a file socket only your user can open.</span></div>
-      <div class="rv"><b>Secrets in your keychain.</b><span>A notebook says <code>{{ secret.NAME }}</code>. Known secrets are hidden in every saved result.</span></div>
-      <div class="rv d1"><b>Signed and notarized.</b><span>By Apple. Check it with a network monitor: you'll only see the hosts you asked for. <a href="privacy.html" data-cta="privacy">What it sends</a></span></div>
+    <div class="fixes">
+      <div class="fix">
+        <div class="was"><div class="tool win sticky"><pre>PROD DB
+pw: Tulip-2026!
+shipping token:
+eyJhbGciOiJIUzI1…</pre></div></div>
+        <div class="now"><b>The sticky note → your keychain.</b><span>The notebook says <code>{{ secret.SHIPPING_TOKEN }}</code>. fluxus fills the value in when a cell runs, and hides it in every saved result. Commit the notebook, send it to a colleague: the token isn't in it.</span></div>
+      </div>
+      <div class="fix">
+        <div class="was"><div class="tool win"><div class="bar"><b></b><b></b><b></b><span>psql — admin@prod-db</span></div><pre>shop=# UPDATE orders SET status = 'SHIPPED';
+UPDATE 48211</pre></div></div>
+        <div class="now"><b>The admin session → a yes for every write.</b><span>Each connection is read-only, asks first, or open: you choose, once per connection. Anything named prod is red, and its button says “Change it in prod”.</span></div>
+      </div>
+      <div class="fix">
+        <div class="was"><div class="tool win light api"><div class="bar"><b></b><b></b><b></b><span>API client</span><span class="sync">☁ Syncing workspace…</span></div><pre>Signed in as you@company.com
+47 requests · 6 tokens · synced</pre></div></div>
+        <div class="now"><b>The synced workspace → nothing to sync.</b><span>No account, no fluxus server. The app answers only on your own computer, and sends requests only to the hosts your cells name. Watch it with a network monitor. <a href="privacy.html" data-cta="privacy">What it sends</a></span></div>
+      </div>
+      <div class="fix">
+        <div class="was"><div class="tool win"><div class="bar"><b></b><b></b><b></b><span>agent — terminal</span></div><pre>⏺ Bash(cat .env)
+  DATABASE_URL=postgres://admin:Tulip-2026!@prod…</pre></div></div>
+        <div class="now"><b>The agent in your shell → the agent in a notebook.</b><span>It writes and runs cells you can see, never sees a secret, and every write waits for you. Results from prod reach it only as “it worked, 3 rows”, until you share them.</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -319,7 +389,8 @@ Authorization: Bearer <span class="v">{{ secret.SHIPPING_TOKEN }}</span>
 <!-- 7. Download -->
 <section class="cta" id="download" data-scene="download">
   <div class="wrap">
-    <h2 class="rv">Try it on your<br>own data.</h2>
+    <h2 class="rv" data-copy="ctaH">Clear your desk.</h2>
+    <p class="lede rv" style="margin:18px auto 0">Try it on your own database and APIs.</p>
     <div class="acts rv d1">
       <a class="big main" href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg" data-cta="download">Download for Mac</a>
       <a class="big alt" href="play/" data-cta="playground">Open the playground</a>
