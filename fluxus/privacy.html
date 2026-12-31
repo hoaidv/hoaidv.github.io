@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What fluxus sends, and to whom</title>
+  <meta name="description" content="fluxus runs on your computer, has no account and no telemetry, and only talks to the databases and services your cells name.">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="./"><img src="img/logo.svg" alt="fluxus" width="112" height="28"></a>
+    <nav>
+      <a href="play/">Playground</a>
+      <a href="./#download">Download</a>
+      <a class="wide" href="privacy.html">What it sends</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap narrow doc">
+  <h1>What fluxus sends, and to whom</h1>
+  <p class="lead">You give fluxus access to your databases and services. This page says what it does with that, in plain words.</p>
+
+  <h2>It sends only what your cells send</h2>
+  <ul>
+    <li>A SQL cell talks to the database it names. An HTTP cell sends the request you see. Redis, Bash and Python cells do what their text says.</li>
+    <li>Nothing else leaves your computer: no account, no sign-in to fluxus, no analytics, no crash reports, no update checks.</li>
+  </ul>
+
+  <h2>It listens on nothing outside your computer</h2>
+  <ul>
+    <li>The app's page is served at <code>127.0.0.1</code> only, and only with a token made when it starts.</li>
+    <li>Coding agents reach it through a file socket that only your macOS user can open. No port is open for them, not even on <code>127.0.0.1</code>.</li>
+    <li>fluxus checks which program is on the other end of that socket, shows you, and lets you disconnect or block it.</li>
+  </ul>
+
+  <h2>It asks before anything changes</h2>
+  <ul>
+    <li>Any cell that may change data (an <code>UPDATE</code>, a <code>POST</code>, any Bash or Python) shows exactly what it will send and waits for you.</li>
+    <li>New connections are read-only. You allow writes per connection.</li>
+    <li>An agent can't approve its own writes. Only you can, in the app.</li>
+    <li>You choose per connection whether an agent sees its results. In environments named prod or production, it doesn't, until you turn that on.</li>
+  </ul>
+
+  <h2>Secrets stay in your keychain</h2>
+  <ul>
+    <li>Passwords and tokens are kept in your Mac's login keychain, never in a notebook file. A notebook only says <code>{{ secret.NAME }}</code>.</li>
+    <li>Results are saved in <code>.fluxus/history.db</code> inside your project, on this computer only, and git ignores that folder. Known secrets are replaced by dots before anything is saved. Runs are deleted after 30 days.</li>
+  </ul>
+
+  <h2>Check it yourself</h2>
+  <ul>
+    <li>The app is signed with a Developer ID and notarized by Apple.</li>
+    <li>Run it with a network monitor such as LuLu or Little Snitch: you'll see connections only to the hosts your cells name.</li>
+    <li>For a pilot in a security-minded team, I'm happy to walk through the code on a call.</li>
+  </ul>
+
+  <h2>This website</h2>
+  <ul>
+    <li>It is hosted on GitHub Pages, and the download comes from GitHub. GitHub may keep its own logs of visits; this site adds no tracking of its own.</li>
+    <li>The playground runs entirely in your browser tab. What you do there stays in your browser's storage until you press <b>Start over</b>.</li>
+  </ul>
+
+  <p style="margin:48px 0 64px">Questions? <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Ask in an issue</a>.</p>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>fluxus · Latin for “flow”</span>
+    <span><a href="./">Home</a> · <a href="play/">Playground</a> · <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Feedback</a></span>
+  </div>
+</footer>
+</body>
+</html>

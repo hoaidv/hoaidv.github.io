@@ -1,0 +1,1 @@
+var e=async()=>{throw Error(`The playground can't read compressed answers.`)},t={gunzip:e,brotliDecompress:e,inflate:e};export{t};

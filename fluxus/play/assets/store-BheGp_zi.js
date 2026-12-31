@@ -1,0 +1,1 @@
+const e=`fluxus-playground:`;function t(t){try{return JSON.parse(localStorage.getItem(e+t)??`null`)}catch{return null}}function n(t,n){try{localStorage.setItem(e+t,JSON.stringify(n))}catch{}}export{n,t};

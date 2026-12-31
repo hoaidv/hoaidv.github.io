@@ -1,0 +1,1 @@
+const e=()=>{throw Error(`The playground can't start programs.`)},t=e,n=e;export{n as execFile,t as spawn};

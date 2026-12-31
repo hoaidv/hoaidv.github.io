@@ -1,0 +1,1 @@
+function e(e){let t={};for(let n of e.split(/\r?\n/)){let e=n.match(/^\s*(?:export\s+)?([\w.-]+)\s*=\s*(.*?)\s*$/);if(!e)continue;let r=e[2].match(/^(['"`])([\s\S]*)\1$/);t[e[1]]=r?r[2]:e[2].replace(/\s+#.*$/,``)}return t}var t=e=>e;export{t as n,e as t};

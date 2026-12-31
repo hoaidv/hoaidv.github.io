@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fluxus — one notebook for the SQL, HTTP and scripts of a task</title>
+  <meta name="description" content="A notebook for engineering work: PostgreSQL, HTTP, Redis, Bash and Python cells that pass values to each other, saved as a Markdown file. It asks before anything changes data, and your coding agent can work in it while you approve.">
+  <link rel="icon" type="image/svg+xml" href="img/icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <meta property="og:title" content="fluxus">
+  <meta property="og:description" content="One notebook for the SQL, HTTP and scripts of a task. Values flow between cells; every write asks first.">
+  <meta property="og:image" content="https://hoaidv.github.io/fluxus/img/notebook.jpg">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a href="./"><img src="img/logo.svg" alt="fluxus" width="112" height="28"></a>
+    <nav>
+      <a href="play/">Playground</a>
+      <a href="#download">Download</a>
+      <a class="wide" href="privacy.html">What it sends</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="wrap hero">
+    <h1>The SQL, HTTP and scripts of one task, in one notebook.</h1>
+    <p class="lead">A query finds the order, a request asks the service about it, a script fixes it. In fluxus each step is a cell, values flow from one cell to the next as <code>{{ order_id }}</code>, and the whole thing is a Markdown file you can keep in git and run again tomorrow.</p>
+    <div class="actions">
+      <a class="button main" href="play/">Try it in your browser</a>
+      <a class="button" href="#download">Download for Mac</a>
+    </div>
+    <p class="fine">The playground needs no install and no sign-up. It runs a real PostgreSQL inside the page, with sample data.</p>
+  </div>
+
+  <div class="wrap">
+    <figure>
+      <div class="shot"><img src="img/notebook.jpg" alt="A fluxus notebook: a SQL cell with its result, the query that was sent, and the runs of the cell" width="1600" height="1000"></div>
+    </figure>
+  </div>
+
+  <section>
+    <div class="wrap">
+      <h2>Why a notebook</h2>
+      <p class="lead" style="color:var(--soft);max-width:40em;margin:0">Most engineering tasks cross three or four tools: a database client, Postman, a terminal, a scratch file for the ids in between. fluxus keeps the whole flow in one place, so a colleague can follow it and you can repeat it.</p>
+      <div class="three">
+        <div>
+          <h3>Values flow, never pasted</h3>
+          <p>Click any value in a result to use it in a later cell. It is sent as a parameter, not pasted into the text, and a 19-digit id stays exact. Change an input and every cell that depends on it shows as outdated.</p>
+        </div>
+        <div>
+          <h3>It asks before anything changes</h3>
+          <p>An <code>UPDATE</code>, a <code>POST</code> or a script shows exactly what will be sent and waits for you. Connections are read-only until you allow writes, and anything named prod is marked red.</p>
+        </div>
+        <div>
+          <h3>Your coding agent works in it</h3>
+          <p>Claude Code, Cursor, Codex or VS Code connect in one click. The agent writes and runs cells in the app you have open, so you see every step, and each write waits for your yes.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap two">
+      <figure>
+        <div class="shot"><img src="img/ask.jpg" alt="fluxus asking before it sends a POST request, showing the exact request" width="1600" height="1000" loading="lazy"></div>
+      </figure>
+      <div>
+        <h2>What it does today</h2>
+        <ul class="list" style="grid-template-columns:1fr">
+          <li><b>PostgreSQL</b> <span>with completion from your schema, and editing a row right in the result</span></li>
+          <li><b>HTTP</b> <span>with a request builder, paste a cURL, and sign-in from a window for admin APIs</span></li>
+          <li><b>Redis, Bash and Python</b> <span>in the same notebook, passing values both ways</span></li>
+          <li><b>A scratch</b> <span>for quick looks; keep an entry and it becomes a cell</span></li>
+          <li><b>Saved runs</b> <span>for every cell, with exactly what was sent</span></li>
+          <li><b>Secrets in your keychain</b> <span>never in the notebook file</span></li>
+        </ul>
+        <p class="fine">Not yet: MySQL, Windows and Linux, Intel Macs. Tell me which one you need.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="download">
+    <div class="wrap narrow">
+      <h2>Download</h2>
+      <p>fluxus for Mac, version 0.2.0. Signed and notarized by Apple, so it opens without a warning.</p>
+      <div class="actions" style="margin-top:20px">
+        <a class="button main" href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg">Download fluxus 0.2.0</a>
+      </div>
+      <p class="fine">macOS 13 or later, Apple silicon (M1 and newer). 123 MB. Free during the beta.</p>
+      <div class="note" style="margin-top:32px">
+        <p><b>It stays on your computer.</b> fluxus has no account, no analytics and no telemetry. It only talks to the databases and services your cells name. <a href="privacy.html">What it sends, and to whom</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap narrow">
+      <h2>It's early</h2>
+      <p>fluxus is in its first beta. If something breaks, feels slow, or is missing for the work you do, I'd like to hear it. A two-line note is plenty.</p>
+      <div class="actions" style="margin-top:20px">
+        <a class="button" href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Send feedback</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>fluxus · Latin for “flow”</span>
+    <span><a href="play/">Playground</a> · <a href="privacy.html">What it sends</a> · <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Feedback</a></span>
+  </div>
+</footer>
+</body>
+</html>

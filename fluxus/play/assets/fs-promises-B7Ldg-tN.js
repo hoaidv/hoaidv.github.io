@@ -1,0 +1,1 @@
+import{o as e,r as t}from"./files-kAsmMTIl.js";import"./fs-promises-1lES2VCY.js";t();export{e as readFile};

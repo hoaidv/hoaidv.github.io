@@ -1,0 +1,1 @@
+export{t as createRequire}from"./module-CIBJX4nj.js";
