@@ -1,9 +1,6 @@
 // The intro page: scenes that move with the scroll, cells that really run, and anonymous counting of what visitors do.
 
-// ---- Counting, with PostHog. Empty key: nothing is sent, and events only show in the console with ?debug.
-// The project key of PostHog is public by design: it can only send events, not read them.
-const POSTHOG_KEY = ''
-const POSTHOG_HOST = 'https://us.i.posthog.com'
+// ---- Counting: /analytics.js (loaded in <head>) sends to PostHog. See that file for the key and ?nocount.
 const DEBUG = new URLSearchParams(location.search).has('debug')
 
 // Which story this visit sees. Kept only in memory: a new visit may see another one.
@@ -11,27 +8,13 @@ const DEBUG = new URLSearchParams(location.search).has('debug')
 const STORIES = ['desk', 'clipboard', 'trail']
 const asked = new URLSearchParams(location.search).get('v')
 const VARIANT = STORIES.includes(asked) ? asked : STORIES[Math.floor(Math.random() * STORIES.length)]
-
-if (POSTHOG_KEY) {
-  /* PostHog's own loader (MIT), unchanged. */
-  !function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
-  window.posthog.init(POSTHOG_KEY, {
-    api_host: POSTHOG_HOST,
-    persistence: 'memory',          // no cookie, nothing kept in the browser
-    autocapture: false,             // only the events below
-    capture_pageview: true,
-    capture_pageleave: true,
-    disable_session_recording: true,
-    person_profiles: 'identified_only',
-  })
-  window.posthog.register({ variant: VARIANT })
-}
+window.site?.register({ variant: VARIANT })
 
 /** Records one event. Never the text of a cell: only what kind of thing happened. */
 function track(event, props = {}) {
   const p = { variant: VARIANT, ...props }
-  if (DEBUG) console.log('[track]', event, p)
-  if (POSTHOG_KEY && window.posthog) window.posthog.capture(event, p)
+  if (window.site) window.site.track(event, p)
+  else if (DEBUG) console.log('[track]', event, p)
 }
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches
