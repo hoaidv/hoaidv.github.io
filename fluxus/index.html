@@ -2,115 +2,343 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>fluxus — one notebook for the SQL, HTTP and scripts of a task</title>
   <meta name="description" content="A notebook for engineering work: PostgreSQL, HTTP, Redis, Bash and Python cells that pass values to each other, saved as a Markdown file. It asks before anything changes data, and your coding agent can work in it while you approve.">
+  <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="img/icon.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
   <meta property="og:title" content="fluxus">
   <meta property="og:description" content="One notebook for the SQL, HTTP and scripts of a task. Values flow between cells; every write asks first.">
   <meta property="og:image" content="https://hoaidv.github.io/fluxus/img/notebook.jpg">
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <a href="./"><img src="img/logo.svg" alt="fluxus" width="112" height="28"></a>
+
+<header class="nav">
+  <div class="in">
+    <a href="./" aria-label="fluxus"><img src="img/logo-on-dark.svg" alt="fluxus" width="88" height="22"></a>
     <nav>
-      <a href="play/">Playground</a>
-      <a href="#download">Download</a>
-      <a class="wide" href="privacy.html">What it sends</a>
+      <a class="wide" href="#s-agent">Agents</a>
+      <a class="wide" href="privacy.html" data-cta="privacy">What it sends</a>
+      <a href="play/" data-cta="playground">Playground</a>
+      <a class="pill" href="#download" data-cta="nav-download">Download</a>
     </nav>
   </div>
 </header>
 
 <main>
-  <div class="wrap hero">
-    <h1>The SQL, HTTP and scripts of one task, in one notebook.</h1>
-    <p class="lead">A query finds the order, a request asks the service about it, a script fixes it. In fluxus each step is a cell, values flow from one cell to the next as <code>{{ order_id }}</code>, and the whole thing is a Markdown file you can keep in git and run again tomorrow.</p>
-    <div class="actions">
-      <a class="button main" href="play/">Try it in your browser</a>
-      <a class="button" href="#download">Download for Mac</a>
+
+<!-- 0. Four tools fold into one notebook -->
+<section class="pin" id="s-hero" data-scene="hero">
+  <div class="stage">
+    <div class="hero-copy">
+      <h1 id="hero-title">Every task crosses <span class="grad">four tools.</span></h1>
+      <p id="hero-sub">Make it one flow.</p>
     </div>
-    <p class="fine">The playground needs no install and no sign-up. It runs a real PostgreSQL inside the page, with sample data.</p>
-  </div>
 
-  <div class="wrap">
-    <figure>
-      <div class="shot"><img src="img/notebook.jpg" alt="A fluxus notebook: a SQL cell with its result, the query that was sent, and the runs of the cell" width="1600" height="1059"></div>
-    </figure>
-  </div>
-
-  <section>
-    <div class="wrap">
-      <h2>Why a notebook</h2>
-      <p class="lead" style="color:var(--soft);max-width:40em;margin:0">Most engineering tasks cross three or four tools: a database client, Postman, a terminal, a scratch file for the ids in between. fluxus keeps the whole flow in one place, so a colleague can follow it and you can repeat it.</p>
-      <div class="three">
-        <div>
-          <h3>Values flow, never pasted</h3>
-          <p>Click any value in a result to use it in a later cell. It is sent as a parameter, not pasted into the text, and a 19-digit id stays exact. Change an input and every cell that depends on it shows as outdated.</p>
-        </div>
-        <div>
-          <h3>It asks before anything changes</h3>
-          <p>An <code>UPDATE</code>, a <code>POST</code> or a script shows exactly what will be sent and waits for you. Connections are read-only until you allow writes, and anything named prod is marked red.</p>
-        </div>
-        <div>
-          <h3>Your coding agent works in it</h3>
-          <p>Claude Code, Cursor, Codex or VS Code connect in one click. The agent writes and runs cells in the app you have open, so you see every step, and each write waits for your yes.</p>
-        </div>
+    <div class="cards" aria-hidden="true">
+      <!-- Each card is a tool first, then a cell of one notebook. -->
+      <div class="card" data-i="0">
+        <div class="tool win note"><div class="bar"><b></b><b></b><b></b><span>notes.txt</span></div><pre>A-1001 → 7281934650127384577
+token: eyJhbGciOiJIUzI1… <span class="dim">(copied)</span>
+TODO: ask shipping to recheck?</pre></div>
+        <div class="cellv text"><pre><b>Why is this order stuck?</b>Follows one order from the database to the shipping service.</pre></div>
+      </div>
+      <div class="card" data-i="1">
+        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>psql — shop</span></div><pre>shop=&gt; SELECT id FROM orders
+shop-&gt;   WHERE order_no = 'A-1001';
+         id
+ <span class="hl">7281934650127384577</span></pre></div>
+        <div class="cellv"><div class="h"><b>order</b><span>SQL on orders-db</span><em>Up to date</em></div><pre><span class="kw">SELECT</span> id, status <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> order_no = <span class="tok">order_no A-1001</span></pre></div>
+      </div>
+      <div class="card" data-i="2">
+        <div class="tool win post"><div class="bar"><b></b><b></b><b></b><span>Postman — tracking</span></div><pre>GET  https://shipping.internal/orders/
+     <span class="hl">7281934650127384577</span>/tracking
+<span class="dim">pasted by hand · 200 OK</span></pre></div>
+        <div class="cellv"><div class="h"><b>tracking</b><span>HTTP</span><em>Up to date</em></div><pre>GET <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id 7281934650127384577</span>/tracking</pre></div>
+      </div>
+      <div class="card" data-i="3">
+        <div class="tool win"><div class="bar"><b></b><b></b><b></b><span>zsh</span></div><pre>$ curl -X POST https://shipping.internal/\
+  orders/7281934650127384577/recheck \
+  -H 'Authorization: Bearer eyJhbGciOi…'</pre></div>
+        <div class="cellv"><div class="h"><b>recheck</b><span>HTTP</span><em class="ask">Asks first</em></div><pre>POST <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id</span>/recheck
+Authorization: Bearer <span class="tok">SHIPPING_TOKEN ••••••</span></pre></div>
       </div>
     </div>
-  </section>
 
-  <section>
-    <div class="wrap two">
-      <figure>
-        <div class="shot"><img src="img/ask.jpg" alt="fluxus asking before it sends a POST request, showing the exact request" width="1600" height="1059" loading="lazy"></div>
-      </figure>
+    <p class="hero-end"><b>fluxus is one notebook for the whole task.</b><br>Values flow from cell to cell, and it asks before anything changes.</p>
+    <div class="hero-hint"><span>Scroll</span><i></i></div>
+  </div>
+</section>
+
+<!-- 1. Values flow -->
+<section class="pin" id="s-flow" data-scene="flow">
+  <div class="stage">
+    <div class="split">
       <div>
-        <h2>What it does today</h2>
-        <ul class="list" style="grid-template-columns:1fr">
-          <li><b>PostgreSQL</b> <span>with completion from your schema, and editing a row right in the result</span></li>
-          <li><b>HTTP</b> <span>with a request builder, paste a cURL, and sign-in from a window for admin APIs</span></li>
-          <li><b>Redis, Bash and Python</b> <span>in the same notebook, passing values both ways</span></li>
-          <li><b>A scratch</b> <span>for quick looks; keep an entry and it becomes a cell</span></li>
-          <li><b>Saved runs</b> <span>for every cell, with exactly what was sent</span></li>
-          <li><b>Secrets in your keychain</b> <span>never in the notebook file</span></li>
-        </ul>
-        <p class="fine">Not yet: MySQL, Windows and Linux, Intel Macs. Tell me which one you need.</p>
+        <div class="steps">
+          <div class="step" data-step="0"><h3>Click a value.</h3><p>Any value in a result can feed the next cell. No copying, no pasting, no scratch file.</p></div>
+          <div class="step" data-step="1"><h3>It flows.</h3><p>It goes in as a parameter, exactly as it was. All 19 digits of the id, never pasted into the text.</p></div>
+          <div class="step" data-step="2"><h3>Change the input.</h3><p>Every cell that depended on it is marked outdated, so you never act on a stale answer.</p></div>
+        </div>
+        <div class="dots"><i></i><i></i><i></i></div>
       </div>
-    </div>
-  </section>
 
-  <section id="download">
-    <div class="wrap narrow">
-      <h2>Download</h2>
-      <p>fluxus for Mac, version 0.2.0. Signed and notarized by Apple, so it opens without a warning.</p>
-      <div class="actions" style="margin-top:20px">
-        <a class="button main" href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg">Download fluxus 0.2.0</a>
-      </div>
-      <p class="fine">macOS 13 or later, Apple silicon (M1 and newer). 123 MB. Free during the beta.</p>
-      <div class="note" style="margin-top:32px">
-        <p><b>It stays on your computer.</b> fluxus has no account, no analytics and no telemetry. It only talks to the databases and services your cells name. <a href="privacy.html">What it sends, and to whom</a></p>
+      <div class="nb" id="flow-nb">
+        <div class="nb-top"><span>orders /</span><b>order-trace</b><span class="run">Run all</span></div>
+        <div class="nb-body">
+          <div class="inp">Order number <span class="f" id="flow-input">A-1001</span></div>
+          <div class="mc" id="flow-sql">
+            <div class="h"><b>order</b><span>SQL on orders-db</span><em>Up to date</em></div>
+            <pre><span class="kw">SELECT</span> id, status, customer <span class="kw">FROM</span> orders
+<span class="kw">WHERE</span> order_no = <span class="tok">order_no</span></pre>
+            <div class="res">
+              <table>
+                <tr><th>id</th><th>status</th><th class="hide-s">customer</th></tr>
+                <tr><td><span class="pick" id="flow-pick">7281934650127384577<span class="pop">Use as variable → order_id</span></span></td><td>PENDING</td><td class="hide-s">Linh Tran</td></tr>
+              </table>
+            </div>
+          </div>
+          <div class="mc" id="flow-http">
+            <div class="h"><b>tracking</b><span>HTTP</span><em>Up to date</em></div>
+            <pre>GET <span class="tok">SHIPPING_URL</span>/orders/<span class="slot" id="flow-slot">order_id 7281934650127384577</span>/tracking</pre>
+            <div class="reply res" id="flow-reply"><pre><b>200 OK</b> · 11 ms
+{ "carrier": "Tulip Post",
+  "waiting_for": "stock update" }</pre></div>
+          </div>
+        </div>
       </div>
     </div>
-  </section>
+    <div class="flychip" id="flow-chip">order_id 7281934650127384577</div>
+  </div>
+</section>
 
-  <section>
-    <div class="wrap narrow">
-      <h2>It's early</h2>
-      <p>fluxus is in its first beta. If something breaks, feels slow, or is missing for the work you do, I'd like to hear it. A two-line note is plenty.</p>
-      <div class="actions" style="margin-top:20px">
-        <a class="button" href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Send feedback</a>
+<!-- 1b. Try it -->
+<section class="live dark" data-scene="try-sql">
+  <div class="wrap narrow">
+    <div class="live-head rv">
+      <p class="eyebrow">Try it here</p>
+      <h2>This is a real PostgreSQL.</h2>
+      <p class="lede">It runs inside this page, with a small sample shop. Change the query and run it.</p>
+    </div>
+    <div class="rv d1">
+      <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="try-sql">
+        <div class="lc-h"><b>orders</b><span class="t">SQL on orders-db · read-only</span><span class="go"><kbd>⌘↩</kbd><button class="btn" data-run>▶ Run</button></span></div>
+        <textarea spellcheck="false" aria-label="SQL to run">SELECT order_no, status, customer, total
+FROM orders
+ORDER BY order_no</textarea>
+        <div class="out" aria-live="polite"></div>
+      </div>
+      <div class="under"><span>Try: <button class="tip" data-fill="SELECT o.order_no, i.name, i.quantity, i.price&#10;FROM orders o JOIN order_items i ON i.order_id = o.id&#10;ORDER BY o.order_no">a join</button> · <button class="tip" data-fill="SELECT status, count(*) AS orders, sum(total) AS revenue&#10;FROM orders GROUP BY status">totals</button></span><span>Nothing leaves your browser.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. It asks first -->
+<section class="light" id="s-ask" data-scene="ask">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Safe by default</p>
+      <h2>It asks before<br>anything changes.</h2>
+      <p class="lede">An <code>UPDATE</code>, a <code>POST</code>, a script: fluxus shows exactly what will be sent, and waits for you.</p>
+    </div>
+
+    <div class="ask-show rv" id="ask-show">
+      <div class="mc">
+        <div class="h"><b>fix_status</b><span>SQL on orders-db-write</span><em style="color:#b91c1c">Waiting for you</em></div>
+        <pre><span class="kw">UPDATE</span> orders <span class="kw">SET</span> status = 'SHIPPED'
+<span class="kw">WHERE</span> order_no = <span class="tok">order_no A-1001</span></pre>
+        <div class="askcard"><h4>Change data on orders-db-write?</h4><pre>UPDATE orders SET status = 'SHIPPED'
+WHERE order_no = 'A-1001'</pre><div class="row"><button tabindex="-1">Run it</button><button tabindex="-1">Cancel</button></div></div>
+      </div>
+      <div class="facts">
+        <div><b>Read-only until you say so.</b>A new connection can't change anything. You allow writes per connection.</div>
+        <div><b>The exact statement, not a summary.</b>Values are already in place, as they will be sent.</div>
+        <div><b>Prod looks different.</b>Anything named prod is marked red, and the button says “Change it in prod”.</div>
       </div>
     </div>
-  </section>
+
+    <div class="wrap narrow" style="padding:0">
+      <div class="live-head rv" style="margin-bottom:28px">
+        <h2 style="font-size:clamp(30px,4.4vw,44px)">Try to change something.</h2>
+      </div>
+      <div class="rv d1" style="text-align:center">
+        <div class="seg" role="tablist" aria-label="Connection">
+          <button class="on" data-conn="orders-db" role="tab" aria-selected="true">orders-db · read-only</button>
+          <button data-conn="orders-db-write" role="tab" aria-selected="false">orders-db-write · asks first</button>
+        </div>
+        <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="ask" id="ask-live">
+          <div class="lc-h"><b>fix_status</b><span class="t" data-conn-label>SQL on orders-db</span><span class="go"><button class="btn" data-run>▶ Run</button></span></div>
+          <textarea spellcheck="false" aria-label="SQL to run">UPDATE orders SET status = 'SHIPPED'
+WHERE order_no = 'A-1003'</textarea>
+          <div class="out" aria-live="polite"></div>
+        </div>
+        <div class="under"><span>Then check it: <button class="tip" data-fill-target="#ask-check">see the order</button></span><span>It's the sample shop. Nothing real changes.</span></div>
+        <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="ask-check" id="ask-check" style="margin-top:16px;display:none">
+          <div class="lc-h"><b>check</b><span class="t">SQL on orders-db</span><span class="go"><button class="btn" data-run>▶ Run</button></span></div>
+          <textarea spellcheck="false" aria-label="SQL to run">SELECT order_no, status, updated_at FROM orders ORDER BY order_no</textarea>
+          <div class="out" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Your agent works, you approve -->
+<section class="pin" id="s-agent" data-scene="agent">
+  <div class="stage">
+    <div class="agent-head">
+      <p class="eyebrow">Coding agents</p>
+      <h2>Your agent works.<br>You approve.</h2>
+      <p>Claude Code, Cursor, Codex or VS Code connect in one click. The agent writes and runs cells in the app you have open, and every write waits for your yes.</p>
+    </div>
+    <div class="duo">
+      <div class="chat">
+        <div class="who"><i></i>Claude Code · connected to fluxus</div>
+        <div class="msgs">
+        <div class="msg me" data-at="0.08" id="agent-q"></div>
+        <div class="msg tool" data-at="0.16">read_notebook · run_cell order</div>
+        <div class="msg ai" data-at="0.3">A-1001 is PENDING. The shipping service says it's waiting for a stock update.</div>
+        <div class="msg ai" data-at="0.5">A recheck changes data, so fluxus is asking you.</div>
+        <div class="msg ai" data-at="0.78">Shipped. The four cells stay in the notebook, so anyone can run them again.</div>
+        </div>
+      </div>
+      <div class="nb">
+        <div class="nb-top"><span>orders /</span><b>stuck-order</b><span class="run" style="background:#7c3aed">✦ Agent working</span></div>
+        <div class="nb-body">
+          <div class="mc" data-at="0.2"><span class="mark">✦ added</span><div class="h"><b>order</b><span>SQL</span><em>Up to date</em></div><pre><span class="kw">SELECT</span> status <span class="kw">FROM</span> orders <span class="kw">WHERE</span> order_no = 'A-1001'
+<b>PENDING</b></pre></div>
+          <div class="mc" data-at="0.34"><span class="mark">✦ added</span><div class="h"><b>tracking</b><span>HTTP</span><em>Up to date</em></div><pre>GET <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id</span>/tracking
+<b>200</b> · waiting_for: "stock update"</pre></div>
+          <div class="mc" data-at="0.48" id="agent-ask"><span class="mark">✦ added</span><div class="h"><b>recheck</b><span>HTTP</span><em style="color:#b91c1c" id="agent-ask-state">Waiting for you</em></div><pre>POST <span class="tok">SHIPPING_URL</span>/orders/<span class="tok">order_id</span>/recheck</pre>
+            <div class="askcard" id="agent-card"><h4>✦ Claude Code asks · Why is A-1001 stuck?</h4><pre>POST https://shipping.internal/orders/7281934650127384577/recheck</pre><div class="row"><button tabindex="-1" id="agent-yes">Send it</button><button tabindex="-1">Cancel</button></div></div>
+          </div>
+          <div class="mc" data-at="0.74"><span class="mark">✦ added</span><div class="h"><b>after</b><span>SQL</span><em>Up to date</em></div><pre><span class="kw">SELECT</span> status <span class="kw">FROM</span> orders <span class="kw">WHERE</span> order_no = 'A-1001'
+<b>SHIPPED</b></pre></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3b. Replay an agent -->
+<section class="dark" id="agent-demo" data-scene="agent-replay">
+  <div class="wrap narrow">
+    <div class="live-head rv">
+      <p class="eyebrow">Watch it work</p>
+      <h2 style="font-size:clamp(30px,4.4vw,48px)">Give it a question.</h2>
+    </div>
+    <div class="rv d1">
+      <div class="prompts">
+        <button data-prompt="stuck">Why is order A-1001 still pending?</button>
+        <button data-prompt="best">Which products sell best?</button>
+        <button data-prompt="cache">Is the cache in sync with the database?</button>
+      </div>
+      <div class="replay" id="replay"><p class="empty">Pick a question. The agent writes cells, runs them, and asks you before anything changes.</p></div>
+      <p class="note-small">A scripted agent, for this page. The cells it runs are real, against the sample shop. In the app, your own agent does this.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Every kind of cell -->
+<section class="light" id="s-cells" data-scene="cells">
+  <div class="wrap narrow">
+    <div class="rv" style="text-align:center">
+      <p class="eyebrow">One notebook</p>
+      <h2>SQL, HTTP, Redis,<br>Python and Bash.</h2>
+      <p class="lede" style="margin-left:auto;margin-right:auto">Each cell can use what the cells above it found. Pick one and run it.</p>
+    </div>
+    <div class="tabs-wrap rv d1" style="text-align:center">
+      <div class="seg" role="tablist" aria-label="Kind of cell" id="cell-tabs">
+        <button class="on" data-tab="sql" role="tab">SQL</button>
+        <button data-tab="http" role="tab">HTTP</button>
+        <button data-tab="redis" role="tab">Redis</button>
+        <button data-tab="python" role="tab">Python</button>
+        <button data-tab="bash" role="tab">Bash</button>
+      </div>
+      <div class="lc" data-live data-type="sql" data-on="orders-db" data-scene="cells" id="cell-live">
+        <div class="lc-h"><b data-name>totals</b><span class="t" data-what>SQL on orders-db</span><span class="go"><kbd>⌘↩</kbd><button class="btn" data-run>▶ Run</button></span></div>
+        <textarea spellcheck="false" aria-label="Cell to run"></textarea>
+        <div class="out" aria-live="polite"></div>
+      </div>
+      <div class="under" style="justify-content:center"><span data-cell-tip></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. It's a file -->
+<section class="dark" id="s-file" data-scene="file">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Yours to keep</p>
+      <h2>A notebook is<br>a Markdown file.</h2>
+      <p class="lede">Read it in any editor, review it in a pull request, keep it next to the code. Passwords stay in your keychain, never in the file.</p>
+    </div>
+    <div class="filegrid">
+      <div class="code rv d1"><div class="bar">orders/order-trace.flux.md</div><pre><span class="k"># Why is this order stuck?</span>
+
+<span class="c">```sql</span>
+<span class="c">#| name: order</span>
+<span class="c">#| on: orders-db</span>
+SELECT id, status FROM orders
+WHERE order_no = <span class="v">{{ param.order_no }}</span>
+<span class="c">```</span>
+
+<span class="c">```http</span>
+<span class="c">#| name: tracking</span>
+GET <span class="v">{{ env.SHIPPING_URL }}</span>/orders/<span class="v">{{ order_id }}</span>/tracking
+Authorization: Bearer <span class="v">{{ secret.SHIPPING_TOKEN }}</span>
+<span class="c">```</span></pre></div>
+      <div class="code rv d2"><div class="bar">git diff</div><pre><span class="c">@@ order-trace.flux.md @@</span>
+ SELECT id, status FROM orders
+<span class="del">-WHERE order_no = {{ param.order_no }}</span><span class="add">+WHERE order_no = {{ param.order_no }}
++  AND status &lt;&gt; 'CANCELLED'</span></pre>
+        <p class="cap">A change to a notebook reads like a change to code, so a colleague can review it before anyone runs it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6. Trust -->
+<section class="light" id="s-trust" data-scene="trust">
+  <div class="wrap">
+    <div class="rv">
+      <p class="eyebrow">Stays on your Mac</p>
+      <h2>Your data goes where<br>your cells send it.</h2>
+    </div>
+    <div class="trust">
+      <div class="rv"><b>No account.<br>No telemetry.</b><span>The app talks only to the databases and services your cells name.</span></div>
+      <div class="rv d1"><b>127.0.0.1 only.</b><span>The app listens on nothing outside your computer. Agents connect through a file socket only your user can open.</span></div>
+      <div class="rv"><b>Secrets in your keychain.</b><span>A notebook says <code>{{ secret.NAME }}</code>. Known secrets are hidden in every saved result.</span></div>
+      <div class="rv d1"><b>Signed and notarized.</b><span>By Apple. Check it with a network monitor: you'll only see the hosts you asked for. <a href="privacy.html" data-cta="privacy">What it sends</a></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Download -->
+<section class="cta" id="download" data-scene="download">
+  <div class="wrap">
+    <h2 class="rv">Try it on your<br>own data.</h2>
+    <div class="acts rv d1">
+      <a class="big main" href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg" data-cta="download">Download for Mac</a>
+      <a class="big alt" href="play/" data-cta="playground">Open the playground</a>
+    </div>
+    <p class="fine rv d2">Version 0.2.0 · macOS 13 or later · Apple silicon · 123 MB · Free during the beta</p>
+    <p class="fine rv d2">Not yet: MySQL, Windows, Linux, Intel Macs. <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20" data-cta="feedback">Tell me which one you need</a>.</p>
+    <div class="shotframe rv"><img src="img/notebook.jpg" alt="The fluxus app: a notebook with a SQL cell, its result, and the runs of the cell" width="1600" height="1059" loading="lazy"></div>
+  </div>
+</section>
+
 </main>
 
 <footer>
   <div class="wrap">
     <span>fluxus · Latin for “flow”</span>
-    <span><a href="play/">Playground</a> · <a href="privacy.html">What it sends</a> · <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20">Feedback</a></span>
+    <span><a href="play/" data-cta="playground">Playground</a> · <a href="privacy.html" data-cta="privacy">What it sends</a> · <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20" data-cta="feedback">Feedback</a></span>
   </div>
 </footer>
+
+<script type="module" src="intro.js"></script>
 </body>
 </html>

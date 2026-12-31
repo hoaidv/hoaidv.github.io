@@ -1,0 +1,1 @@
+import e from"./net-DzR39Q1h.js";var t={connect:t=>e.connect(t.host===`127.0.0.1`||t.host===`localhost`?{...t,port:-1}:t)};export{t as default};

@@ -1,0 +1,1 @@
+const e=`fluxus-playground:`,t=globalThis.fluxusMemoryOnly?/* @__PURE__ */ new Map:null;function n(n){try{return JSON.parse((t?t.get(n):localStorage.getItem(e+n))??`null`)}catch{return null}}function r(n,r){if(t)return void t.set(n,JSON.stringify(r));try{localStorage.setItem(e+n,JSON.stringify(r))}catch{}}export{r as n,n as t};
