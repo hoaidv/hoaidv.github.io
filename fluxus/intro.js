@@ -247,6 +247,37 @@ function depth() {
 
 $$('[data-cta]').forEach((a) => a.addEventListener('click', () => track('cta_click', { target: a.dataset.cta, scenes_seen: seen.size, cells_run: runs })))
 
+// ---- Get the app: the answers go to a Google Form, then the download starts.
+// Only the kind of answer is counted (role, whether they'd talk), never the email or the text.
+const GETAPP_FORM = 'https://docs.google.com/forms/d/e/1FAIpQLScn1Jt9I9whsBiu1riC22QeJ2mir5txnpoU-zFbsgZoudevnQ/formResponse'
+const DMG = 'https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg'
+const getapp = $('#getapp')
+if (getapp) getapp.addEventListener('submit', async (e) => {
+  e.preventDefault()
+  const f = new FormData(getapp)
+  const email = String(f.get('email') || '').trim()
+  const err = $('#getapp-err')
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { err.textContent = 'Please enter an email I can write to.'; getapp.email.focus(); return }
+  err.textContent = ''
+  const btn = $('button', getapp); btn.disabled = true; btn.textContent = 'One moment…'
+  const body = new URLSearchParams({
+    'entry.487482981': email,
+    'entry.23677003': String(f.get('role') || ''),
+    'entry.247389826': String(f.get('try') || '').trim().slice(0, 200),
+    'entry.541368393': f.get('talk') ? 'yes' : 'no',
+    'entry.1791502097': VARIANT,
+  })
+  // Google Forms answers without CORS headers: the reply can't be read, so a sent request counts as done.
+  try { await fetch(GETAPP_FORM, { method: 'POST', mode: 'no-cors', body }) } catch {}
+  track('getapp_submit', { role: String(f.get('role') || 'none'), talk: !!f.get('talk'), has_try: !!String(f.get('try') || '').trim() })
+  getapp.hidden = true
+  $('#gotapp').hidden = false
+  // A phone or an iPad can't run the Mac app: say where to get it instead of downloading it here.
+  const onMac = /Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints < 2
+  if (!onMac) { $('#gotapp .ok').textContent = 'Thank you. fluxus runs on a Mac.'; $('#gotapp .fine').innerHTML = 'Open <b>hoaidv.github.io/fluxus</b> on your Mac to download it. Meanwhile, <a href="play/" data-cta="playground">try the playground</a>.' }
+  else if (!window.__noDownload) location.href = DMG
+})
+
 // ---- The engine: the playground's, loaded the first time someone runs a cell
 let engine = null, runs = 0
 function loadEngine() {

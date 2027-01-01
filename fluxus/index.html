@@ -8,7 +8,7 @@
   <link rel="canonical" href="https://hoaidv.github.io/fluxus/">
   <meta name="theme-color" content="#000000">
   <link rel="icon" type="image/svg+xml" href="img/icon.svg">
-  <link rel="stylesheet" href="intro.css?v=2">
+  <link rel="stylesheet" href="intro.css?v=3">
   <meta property="og:title" content="fluxus">
   <meta property="og:description" content="One stuck order, eleven windows. fluxus puts the SQL, HTTP, Redis and scripts of a task in one notebook: values flow between cells, secrets stay in your keychain, every write asks first.">
   <meta property="og:image" content="https://hoaidv.github.io/fluxus/img/notebook.jpg">
@@ -393,11 +393,27 @@ UPDATE 48211</pre></div></div>
   <div class="wrap">
     <h2 class="rv" data-copy="ctaH">Clear your desk.</h2>
     <p class="lede rv" style="margin:18px auto 0">Try it on your own database and APIs.</p>
-    <div class="acts rv d1">
-      <a class="big main" href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg" data-cta="download">Download for Mac</a>
-      <a class="big alt" href="play/" data-cta="playground">Open the playground</a>
+    <form class="getapp rv d1" id="getapp" novalidate>
+      <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+      <label>Your role
+        <select name="role">
+          <option value="">Choose one</option>
+          <option>Backend engineer</option><option>Full-stack engineer</option><option>SRE / DevOps / platform</option>
+          <option>Data engineer / analyst</option><option>QA / test engineer</option><option>Support engineer</option>
+          <option>Engineering manager</option><option>Founder / CTO</option><option>Other</option>
+        </select>
+      </label>
+      <label><span>What would you try it on first? <i>optional</i></span><input name="try" maxlength="200" placeholder="Our Postgres, a payments API, the on-call runbook…"></label>
+      <label class="check"><input type="checkbox" name="talk"> OK to talk for 20 minutes after you've tried it</label>
+      <p class="err" id="getapp-err" role="alert"></p>
+      <button class="big main" type="submit" data-cta="getapp">Get fluxus for Mac</button>
+      <p class="why">I'll write once, after a week, to ask how it went. Your answers go to a Google Form that only I read. <a href="privacy.html#site" data-cta="privacy">What it sends</a></p>
+    </form>
+    <div class="gotapp" id="gotapp" hidden>
+      <p class="ok">Thank you. The download has started.</p>
+      <p class="fine">Didn't start? <a href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg" data-cta="download-again">Download fluxus 0.2.0</a>. Meanwhile, <a href="play/" data-cta="playground">try the playground</a>.</p>
     </div>
-    <p class="fine rv d2">Version 0.2.0 · macOS 13 or later · Apple silicon · 123 MB · Free during the beta</p>
+    <p class="fine rv d2">Version 0.2.0 · macOS 13 or later · Apple silicon · 123 MB · Free during the beta<br><a href="https://github.com/hoaidv/hoaidv.github.io/releases/download/fluxus-v0.2.0/fluxus-0.2.0-arm64.dmg" data-cta="download-direct">Just download it</a> · <a href="play/" data-cta="playground">Open the playground</a></p>
     <p class="fine rv d2">Not yet: MySQL, Windows, Linux, Intel Macs. <a href="https://github.com/hoaidv/hoaidv.github.io/issues/new?title=fluxus%3A%20" data-cta="feedback">Tell me which one you need</a>.</p>
     <div class="shotframe rv"><img src="img/notebook.jpg" alt="The fluxus app: a notebook with a SQL cell, its result, and the runs of the cell" width="1600" height="1059" loading="lazy"></div>
   </div>
@@ -412,6 +428,6 @@ UPDATE 48211</pre></div></div>
   </div>
 </footer>
 
-<script type="module" src="intro.js?v=2"></script>
+<script type="module" src="intro.js?v=3"></script>
 </body>
 </html>

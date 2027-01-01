@@ -339,6 +339,25 @@ section.band { padding: 140px 0; }
 .big.alt:hover { border-color: #6b7280; text-decoration: none; }
 .cta .lede { color: #c9cfd8; }
 .fine { font-size: 14px; color: #6b7280; margin-top: 18px; }
+/* The get-the-app form */
+.getapp { max-width: 460px; margin: 40px auto 0; text-align: left; display: grid; gap: 16px; }
+.getapp label { display: grid; gap: 7px; font-size: 15px; font-weight: 500; color: #d1d5db; }
+.getapp label i { font-style: normal; font-weight: 400; color: #6b7280; font-size: 13px; }
+.getapp input:not([type=checkbox]), .getapp select { font: inherit; font-weight: 400; color: #fff; background: #0b0f17; border: 1px solid #374151; border-radius: 12px; padding: 12px 14px; width: 100%; box-sizing: border-box; }
+.getapp select { appearance: none; background-image: linear-gradient(45deg, transparent 50%, #9ca3af 50%), linear-gradient(135deg, #9ca3af 50%, transparent 50%); background-position: calc(100% - 20px) 52%, calc(100% - 15px) 52%; background-size: 5px 5px; background-repeat: no-repeat; }
+.getapp input:focus, .getapp select:focus { outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(41, 98, 255, .25); }
+.getapp input::placeholder { color: #4b5563; }
+.getapp .check { display: flex; gap: 10px; align-items: flex-start; font-weight: 400; cursor: pointer; }
+.getapp .check input { width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--blue); flex: none; }
+.getapp .big { justify-self: stretch; cursor: pointer; font-family: inherit; margin-top: 4px; }
+.getapp .big[disabled] { opacity: .6; cursor: default; }
+.getapp .why { font-size: 13px; line-height: 1.5; color: #6b7280; margin: 0; text-align: center; }
+.getapp .err { color: #f87171; font-size: 14px; margin: 0; }
+.getapp .err:empty { display: none; }
+.gotapp { max-width: 460px; margin: 40px auto 0; padding: 26px 22px; border: 1px solid #1f2937; border-radius: 18px; background: #0b0f17; }
+.gotapp .ok { font-size: 21px; font-weight: 600; margin: 0; }
+.gotapp .fine { margin-top: 10px; }
+.getapp[hidden], .gotapp[hidden] { display: none; }
 .shotframe { margin: 80px auto 0; max-width: 960px; border-radius: 14px; overflow: hidden; border: 1px solid #262a30; box-shadow: 0 40px 120px rgba(29, 78, 216, 0.25); }
 
 footer { background: #000; border-top: 1px solid #1c1f24; padding: 30px 0 46px; font-size: 13px; color: #6b7280; }
