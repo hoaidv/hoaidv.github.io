@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>What fluxus sends, and to whom</title>
-  <meta name="description" content="fluxus runs on your computer, has no account and no telemetry, and only talks to the databases and services your cells name. This website counts anonymous clicks, without cookies.">
+  <meta name="description" content="fluxus runs on your computer, has no account and no analytics, and talks only to the databases and services your cells name, plus an update check you can turn off. Feedback and crash reports go only when you press Send. This website counts anonymous clicks, without cookies.">
   <link rel="canonical" href="https://hoaidv.github.io/fluxus/privacy.html">
   <link rel="icon" type="image/svg+xml" href="img/icon.svg">
   <link rel="stylesheet" href="style.css">
@@ -26,10 +26,15 @@
   <h1>What fluxus sends, and to whom</h1>
   <p class="lead">You give fluxus access to your databases and services. This page says what it does with that, in plain words.</p>
 
-  <h2>It sends only what your cells send</h2>
+  <h2>It sends what your cells send, and two things you control</h2>
   <ul>
     <li>A SQL cell talks to the database it names. An HTTP cell sends the request you see. Redis, Bash and Python cells do what their text says.</li>
-    <li>Nothing else leaves your computer: no account, no sign-in to fluxus, no analytics, no crash reports, no update checks.</li>
+    <li><b>An update check.</b> At launch and once a day, the app asks <code>hoaidv.github.io/fluxus/latest.json</code> which version is the newest. It's a plain request: no identifiers, not even the app's version. Like any website, GitHub sees your IP address. If a newer version is out, the app tells you and the download happens on the website. Turn the check off with <b>Check for updates</b> in the ⋯ menu.</li>
+    <li><b>Feedback and crash reports, only when you press Send.</b> Feedback holds your message, your email if you give one, and a short summary of how you use fluxus: counts only, never the names of notebooks, connections or hosts. You see the summary in full and can leave it out.</li>
+    <li>After a crash, fluxus shows the whole report the next time it starts: versions, the error and where in the code it happened, with your home folder written as <code>~</code>. It's sent only if you press <b>Send report</b>. Crash dumps stay on your computer and are never uploaded.</li>
+    <li>Both go to a Google Form that only I read, and are never sold or shared.</li>
+    <li>Nothing else leaves your computer: no account, no sign-in to fluxus, no analytics.</li>
+    <li>The update check and crash reports come with the version after 0.2.0. Version 0.2.0 sends only what your cells send.</li>
   </ul>
 
   <h2>It listens on nothing outside your computer</h2>
@@ -51,12 +56,13 @@
   <ul>
     <li>Passwords and tokens are kept in your Mac's login keychain, never in a notebook file. A notebook only says <code>{{ secret.NAME }}</code>.</li>
     <li>Results are saved in <code>.fluxus/history.db</code> inside your project, on this computer only, and git ignores that folder. Known secrets are replaced by dots before anything is saved. Runs are deleted after 30 days.</li>
+    <li>Crash reports wait in <code>~/Library/Application Support/fluxus</code> until you send or dismiss them, and so does your update setting.</li>
   </ul>
 
   <h2>Check it yourself</h2>
   <ul>
     <li>The app is signed with a Developer ID and notarized by Apple.</li>
-    <li>Run it with a network monitor such as LuLu or Little Snitch: you'll see connections only to the hosts your cells name.</li>
+    <li>Run it with a network monitor such as LuLu or Little Snitch: you'll see connections only to the hosts your cells name, to <code>hoaidv.github.io</code> for the update check, and to <code>docs.google.com</code> when you send feedback.</li>
     <li>For a pilot in a security-minded team, I'm happy to walk through the code on a call.</li>
   </ul>
 
